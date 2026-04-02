@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CobradorPro+ | Premium</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Main App Layout -->
+    <div id="main-layout" class="screen active">
+        
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view">
+            <div class="top-bar">
+                <div class="logo-small">CobradorPro<span style="color: white;">+</span></div>
+                <div class="avatar" style="width: 36px; height: 36px; font-size: 0.8rem;">UP</div>
+            </div>
+            
+            <h1 class="page-title">Visão Geral</h1>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i data-feather="trending-up"></i>
+                    <span>A Receber</span>
+                    <h3 id="stat-receivable">R$ 0,00</h3>
+                </div>
+                <div class="stat-card">
+                    <i data-feather="pie-chart"></i>
+                    <span>Lucro (Juros)</span>
+                    <h3 id="stat-interest" style="color: var(--green);">R$ 0,00</h3>
+                </div>
+            </div>
+            
+            <div class="section-header">
+                <h3>Empréstimos Recentes</h3>
+                <a href="#/debtors">Ver todos</a>
+            </div>
+            
+            <div class="list-container" id="recent-debtors-list">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Debtors List View -->
+        <div id="debtors-view" class="view">
+            <div class="top-bar">
+                <h1 class="page-title" style="margin: 0; padding: 0;">Contratos</h1>
+                <a href="#/add" class="btn-icon">
+                    <i data-feather="plus"></i>
+                </a>
+            </div>
+            
+            <div class="search-bar">
+                <i data-feather="search"></i>
+                <input type="text" id="search-input" placeholder="Buscar devedor...">
+            </div>
+            
+            <div class="list-container" id="debtors-list">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Add Debtor View -->
+        <div id="add-view" class="view">
+            <div class="top-bar">
+                <h1 class="page-title" style="margin: 0; padding: 0;">Novo Empréstimo</h1>
+            </div>
+            
+            <div class="card">
+                <form id="add-debtor-form">
+                    <div class="input-group">
+                        <label>Nome do Devedor</label>
+                        <input type="text" id="add-name" required placeholder="Ex: João Silva">
+                    </div>
+                    <div class="input-group">
+                        <label>WhatsApp (Opcional)</label>
+                        <input type="tel" id="add-phone" placeholder="(11) 99999-9999">
+                    </div>
+                    <div class="input-group">
+                        <label>Valor Emprestado (R$)</label>
+                        <input type="number" id="add-amount" required step="0.01" placeholder="0.00">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="input-group">
+                            <label>Taxa de Juros (%)</label>
+                            <input type="number" id="add-rate" required step="0.1" placeholder="Ex: 5">
+                        </div>
+                        <div class="input-group">
+                            <label>Nº Parcelas</label>
+                            <input type="number" id="add-installments" required min="1" placeholder="Ex: 12">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Data do Empréstimo</label>
+                        <input type="date" id="add-date" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <i data-feather="check"></i> Salvar Contrato
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Debtor Detail View -->
+        <div id="detail-view" class="view">
+            <div class="nav-header">
+                <a href="#/debtors" class="btn-icon">
+                    <i data-feather="arrow-left"></i>
+                </a>
+                <button class="btn-icon" id="btn-delete-debtor" style="color: var(--red); border-color: rgba(248, 113, 113, 0.3);">
+                    <i data-feather="trash-2"></i>
+                </button>
+            </div>
+            
+            <div id="detail-hero" class="hero-card">
+                <!-- Populated by JS -->
+            </div>
+
+            <div style="padding: 0 1.5rem;" id="whatsapp-container">
+                <!-- WhatsApp Button Populated by JS -->
+            </div>
+            
+            <div style="padding: 0 1.5rem; margin-bottom: 1rem; display: flex; gap: 1rem;">
+                <button class="btn-primary" id="btn-add-payment" style="margin-top: 0;">
+                    <i data-feather="dollar-sign"></i> Registrar Pagamento
+                </button>
+            </div>
+            
+            <div class="section-header" style="margin-top: 2rem;">
+                <h3>Histórico de Pagamentos</h3>
+            </div>
+            
+            <div class="list-container" id="payment-history">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Profile View -->
+        <div id="profile-view" class="view">
+            <div class="top-bar">
+                <h1 class="page-title" style="margin: 0; padding: 0;">Meu Perfil</h1>
+            </div>
+            
+            <div class="card" style="text-align: center; padding: 3rem 1.5rem;">
+                <div class="avatar" style="width: 80px; height: 80px; font-size: 2rem; margin: 0 auto 1rem;">UP</div>
+                <h2 id="profile-name" style="margin-bottom: 0.5rem;">Carregando...</h2>
+                <p id="profile-email" style="color: var(--text-muted); margin-bottom: 1rem;">...</p>
+                <div id="profile-premium-badge"></div>
+            </div>
+            
+            <div class="list-container">
+                <div class="list-item" style="cursor: default;">
+                    <div style="display: flex; align-items: center;">
+                        <i data-feather="shield" style="color: var(--gold); margin-right: 1rem;"></i>
+                        <div class="item-info">
+                            <h4>Segurança</h4>
+                            <p>Dados salvos localmente</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="list-item" style="cursor: default;">
+                    <div style="display: flex; align-items: center;">
+                        <i data-feather="help-circle" style="color: var(--gold); margin-right: 1rem;"></i>
+                        <div class="item-info">
+                            <h4>Suporte</h4>
+                            <p>Ajuda e tutoriais</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="#/" class="nav-item" id="nav-home">
+                <i data-feather="home"></i>
+                <span>Início</span>
+            </a>
+            <a href="#/debtors" class="nav-item" id="nav-debtors">
+                <i data-feather="users"></i>
+                <span>Contratos</span>
+            </a>
+            <a href="#/add" class="nav-item" id="nav-add">
+                <i data-feather="plus-circle"></i>
+                <span>Novo</span>
+            </a>
+            <a href="#/profile" class="nav-item" id="nav-profile">
+                <i data-feather="user"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <h3>Registrar Pagamento</h3>
+            <div class="input-group">
+                <label>Valor Recebido (R$)</label>
+                <input type="number" id="payment-amount-input" step="0.01" placeholder="0.00">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="ui.closeModal()">Cancelar</button>
+                <button class="btn-primary" style="margin-top: 0; flex: 1;" onclick="ui.confirmPayment()">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>
